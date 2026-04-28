@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="A modern To‑Do List web app with filters, search, stats, dark mode, and localStorage." />
+  <title>Tasky — To‑Do List App</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#todo">Skip to app</a>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-glass sticky-top" aria-label="Primary">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="fa-solid fa-check-double"></i>
+        </span>
+        <span class="fw-bold">Tasky</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+        aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#todo">To‑Do App</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2"
+              type="button" aria-pressed="false">
+              <i id="themeToggleIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
+              <span class="d-lg-inline">Dark mode</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <header id="home" class="hero">
+    <div class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <p class="badge text-bg-primary-subtle text-primary-emphasis badge-pill">
+            Freelance‑ready • LocalStorage • Dark Mode • Drag & Drop
+          </p>
+          <h1 class="display-5 fw-bold mt-3 mb-3">
+            Manage your day with <span class="text-gradient">Tasky</span>.
+          </h1>
+          <p class="lead text-muted mb-4">
+            Stop planning. Start doing.
+            Tasky helps you focus on what matters. Capture tasks, set priorities, and get things done—without the noise.
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <a class="btn btn-primary btn-lg" href="#todo">
+              <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>Start
+            </a>
+            <a class="btn btn-outline-secondary btn-lg" href="#about">
+              <i class="fa-regular fa-circle-question me-2" aria-hidden="true"></i>About this project
+            </a>
+          </div>
+          <div class="hero-metrics mt-4">
+            <div class="metric">
+              <div class="metric-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <div class="metric-title">Persistent</div>
+                <div class="metric-sub">Tasks saved automatically</div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div>
+                <div class="metric-title">Polished</div>
+                <div class="metric-sub">Smooth animations & UX</div>
+              </div>
+            </div>
+            <div class="metric">
+              <div class="metric-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+              <div>
+                <div class="metric-title">Responsive</div>
+                <div class="metric-sub">Mobile‑first layout</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="hero-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="dot dot-danger" aria-hidden="true"></span>
+                <span class="dot dot-warning" aria-hidden="true"></span>
+                <span class="dot dot-success" aria-hidden="true"></span>
+              </div>
+              <span class="small text-muted">Preview</span>
+            </div>
+
+            <div class="fake-task">
+              <div class="fake-check" aria-hidden="true"></div>
+              <div class="fake-lines">
+                <div class="fake-line w-80"></div>
+                <div class="fake-line w-55"></div>
+              </div>
+            </div>
+            <div class="fake-task">
+              <div class="fake-check checked" aria-hidden="true"></div>
+              <div class="fake-lines">
+                <div class="fake-line w-70"></div>
+                <div class="fake-line w-40"></div>
+              </div>
+            </div>
+            <div class="fake-task">
+              <div class="fake-check" aria-hidden="true"></div>
+              <div class="fake-lines">
+                <div class="fake-line w-90"></div>
+                <div class="fake-line w-60"></div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex align-items-center justify-content-between">
+              <div class="small text-muted">Completed today</div>
+              <div class="progress flex-grow-1 ms-3" style="height: 10px" aria-hidden="true">
+                <div class="progress-bar" style="width: 62%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg" aria-hidden="true"></div>
+  </header>
+
+  <!-- App -->
+  <main>
+    <section id="todo" class="section py-5">
+      <div class="container">
+        <div class="row align-items-end g-3 mb-3">
+          <div class="col-12 col-lg-6">
+            <h2 class="h1 fw-bold mb-1">To‑Do App</h2>
+            <p class="text-muted mb-0">
+              Add tasks with titles & optional descriptions. Drag to reorder. Your data persists after refresh.
+            </p>
+          </div>
+          <div class="col-12 col-lg-6 d-flex justify-content-lg-end gap-2 flex-wrap">
+            <button id="addTaskBtn" class="btn btn-primary">
+              <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Add Task
+            </button>
+            <button id="clearCompletedBtn" class="btn btn-outline-secondary">
+              <i class="fa-solid fa-broom me-2" aria-hidden="true"></i>Clear Completed
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="card card-soft mb-3">
+          <div class="card-body">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-lg-5">
+                <label class="form-label visually-hidden" for="searchInput">Search tasks</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </span>
+                  <input id="searchInput" type="search" class="form-control"
+                    placeholder="Search by title or description…" autocomplete="off" />
+                  <button id="clearSearchBtn" class="btn btn-outline-secondary" type="button" title="Clear search">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <span class="visually-hidden">Clear search</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-7">
+                <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                  <div class="btn-group" role="group" aria-label="Filter tasks">
+                    <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">
+                      All
+                    </button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="pending">
+                      Pending
+                    </button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="completed">
+                      Completed
+                    </button>
+                  </div>
+
+                  <div class="vr d-none d-lg-block"></div>
+
+                  <div class="small text-muted d-flex align-items-center gap-3 flex-wrap">
+                    <span class="stat-pill">
+                      <i class="fa-regular fa-circle me-1" aria-hidden="true"></i>
+                      Remaining: <strong id="remainingCount">0</strong>
+                    </span>
+                    <span class="stat-pill">
+                      <i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>
+                      Completed: <strong id="completedCount">0</strong>
+                    </span>
+                    <span class="stat-pill">
+                      <i class="fa-solid fa-hourglass-half me-1" aria-hidden="true"></i>
+                      Pending: <strong id="pendingCount">0</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="small text-muted">Progress</div>
+                <div class="small text-muted">
+                  <span id="progressLabel">0% completed</span>
+                </div>
+              </div>
+              <div class="progress progress-soft" style="height: 10px">
+                <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- List -->
+        <div class="row">
+          <div class="col-12">
+            <div id="emptyState" class="empty-state d-none">
+              <div class="empty-icon">
+                <i class="fa-regular fa-clipboard" aria-hidden="true"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-2">No tasks yet</h3>
+              <p class="text-muted mb-3">Add your first task to get started.</p>
+              <button class="btn btn-primary" type="button" id="emptyAddBtn">
+                <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Add Task
+              </button>
+            </div>
+
+            <div id="taskList" class="task-list" aria-live="polite" aria-label="Task list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section py-5">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-lg-6">
+            <h2 class="h1 fw-bold mb-2">About</h2>
+            <p class="text-muted mb-3">
+              TaskFlow is a portfolio‑style project showcasing clean UI/UX, responsive Bootstrap layout,
+              and a modular JavaScript architecture with persistent storage.
+            </p>
+            <div class="card card-soft">
+              <div class="card-body">
+                <h3 class="h5 fw-bold mb-3">Highlights</h3>
+                <ul class="list-unstyled mb-0 about-list">
+                  <li>
+                    <i class="fa-solid fa-database"></i>
+                    LocalStorage persistence with safe parsing and validation
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-filter"></i>
+                    Filter (All / Pending / Completed) + instant search
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-arrow-down-up-across-line"></i>
+                    Drag & drop reordering (with saved order)
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-moon"></i>
+                    Dark mode toggle (remembered)
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="card card-soft">
+              <div class="card-body">
+                <h3 class="h5 fw-bold mb-3">How to use</h3>
+                <ol class="mb-0">
+                  <li>Add a task with a clear title (and optional description).</li>
+                  <li>Click the circle to mark it completed.</li>
+                  <li>Use search and filters to focus quickly.</li>
+                  <li>Drag tasks by the handle to reorder them.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="mt-3 small text-muted">
+              Built with <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and
+              <strong>Bootstrap</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-soft">
+    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <div class="small text-muted">
+        © <span id="year"></span> TaskFlow. Built for a portfolio / freelance showcase.
+      </div>
+      <div class="d-flex align-items-center gap-3 small">
+        <a class="link-muted" href="#home">Back to top</a>
+        <span class="text-muted">•</span>
+        <a class="link-muted" href="#todo">Open app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add/Edit Task Modal -->
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-soft">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="taskModalTitle">Add Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="taskForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="taskIdInput" />
+
+            <div class="mb-3">
+              <label for="taskTitleInput" class="form-label">Title <span class="text-danger">*</span></label>
+              <input id="taskTitleInput" type="text" class="form-control" placeholder="e.g., Finish project proposal"
+                maxlength="80" required />
+              <div class="invalid-feedback">Please enter a task title.</div>
+            </div>
+
+            <div class="mb-0">
+              <label for="taskDescInput" class="form-label">Description (optional)</label>
+              <textarea id="taskDescInput" class="form-control" rows="3"
+                placeholder="Add details, links, or next steps…" maxlength="240"></textarea>
+              <div class="form-text d-flex justify-content-between">
+                <span class="text-muted">Tip: concise descriptions work best.</span>
+                <span class="text-muted"><span id="descCount">0</span>/240</span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button id="taskSaveBtn" type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-check me-2" aria-hidden="true"></i>Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-soft">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Delete task?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">This action can’t be undone.</p>
+          <div class="small text-muted">
+            Task: <strong id="confirmDeleteTitle">—</strong>
+          </div>
+          <input type="hidden" id="confirmDeleteTaskId" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmDeleteBtn" type="button" class="btn btn-danger">
+            <i class="fa-solid fa-trash me-2" aria-hidden="true"></i>Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Drag & Drop (SortableJS) -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
